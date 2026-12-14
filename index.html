@@ -1113,11 +1113,9 @@
 
       <div id="cam-actions-preview" class="modal-actions hidden">
         <button id="btn-retake" class="btn-secondary" type="button">
-          <i class="bi bi-arrow-repeat"></i>
           <span>Chụp lại</span>
         </button>
         <button id="btn-confirm" class="btn-primary" type="button">
-          <i class="bi bi-check-lg"></i>
           <span>Xác nhận</span>
         </button>
       </div>
@@ -1548,7 +1546,7 @@
         const done = () => {
           state.submitting = false;
           btn.disabled = false;
-          btn.innerHTML = '<i class="bi bi-check-lg"></i><span>Xác nhận</span>';
+          btn.innerHTML = '<span>Xác nhận</span>';
         };
 
         const onSuccess = (res) => {
