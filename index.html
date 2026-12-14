@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#14131E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Ca Làm — Chấm công</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <style>
+    :root {
+      --bg: #14131E;
+      --bg-nav: #181724;
+      --bg-card: #1D1C2A;
+      --bg-card-2: #242234;
+      --bg-input: #181724;
+      --border: #302D41;
+      --border-strong: rgba(195, 169, 255, 0.34);
+      --text: #F6F3FF;
+      --text-muted: #A6A0B8;
+      --text-caption: #928BA6;
+      --purple: #B69AFA;
+      --purple-light: #C3A9FF;
+      --purple-soft: rgba(182, 154, 250, 0.14);
+      --green: #82DFAF;
+      --green-soft: rgba(130, 223, 175, 0.13);
+      --pink: #F39FC3;
+      --pink-soft: rgba(243, 159, 195, 0.13);
+      --red: #ff5555;
+      --dark-on-accent: #181724;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0e0d14;
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+    }
+
+    .app-shell {
+      max-width: 430px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(14px + env(safe-area-inset-top)) 18px 14px;
+      background: rgba(24, 23, 36, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--purple);
+      color: var(--dark-on-accent);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      box-shadow: 0 4px 16px rgba(182, 154, 250, 0.35);
+    }
+
+    .brand-name {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-name span {
+      color: var(--purple-light);
+    }
+
+    .tz-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      color: #d6d5e6;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-green { background: var(--green); box-shadow: 0 0 8px rgba(130, 223, 175, 0.6); }
+    .dot-purple { background: var(--purple-light); box-shadow: 0 0 8px rgba(195, 169, 255, 0.6); }
+    .dot-pink { background: var(--pink); box-shadow: 0 0 8px rgba(243, 159, 195, 0.6); }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      padding: 20px 16px calc(92px + env(safe-area-inset-bottom));
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .page-sub {
+      margin: 5px 0 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Hero Card */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      padding: 20px 18px 22px;
+      background: linear-gradient(145deg, #32254F 0%, #241E38 52%, #211B32 100%);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .hero-art {
+      position: absolute;
+      right: -18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 220px;
+      height: 220px;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(189, 147, 249, 0.12);
+      border: 1px solid rgba(189, 147, 249, 0.28);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #e9e7ff;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .status-pill.in-shift {
+      background: rgba(130, 223, 175, 0.14);
+      border-color: rgba(130, 223, 175, 0.32);
+      color: var(--green);
+    }
+
+    .status-pill.done-shift {
+      background: rgba(243, 159, 195, 0.14);
+      border-color: rgba(243, 159, 195, 0.32);
+      color: var(--pink);
+    }
+
+    .clock-row {
+      display: flex;
+      align-items: baseline;
+      line-height: 1;
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clock-hm {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .clock-sec {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--purple-light);
+      margin-left: 3px;
+    }
+
+    .clock-date {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: none;
+      border-radius: 13px;
+      background: var(--purple);
+      color: var(--dark-on-accent);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 13px 18px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(182, 154, 250, 0.32);
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--bg-card-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 13px;
+      font-size: 12px;
+      color: var(--text-caption);
+    }
+
+    /* Section */
+    .section-heading {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0 0 11px;
+    }
+
+    .today-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .stat-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 16px;
+    }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .icon-in {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(130, 223, 175, 0.25);
+    }
+
+    .icon-out {
+      background: var(--pink-soft);
+      color: var(--pink);
+      border: 1px solid rgba(243, 159, 195, 0.25);
+    }
+
+    .icon-purple {
+      background: var(--purple-soft);
+      color: var(--purple-light);
+      border: 1px solid rgba(195, 169, 255, 0.25);
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+    }
+
+    /* Calendar Card */
+    .cal-card {
+      margin-bottom: 18px;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .cal-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .cal-month {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .cal-nav {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .day-cell {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 2px 7px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+    }
+
+    .day-dow {
+      font-size: 11px;
+      color: var(--text-caption);
+      font-weight: 600;
+    }
+
+    .day-num {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .day-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: transparent;
+    }
+
+    .day-cell.has-record .day-dot {
+      background: var(--green);
+    }
+
+    .day-cell.selected {
+      background: var(--purple);
+      color: var(--dark-on-accent);
+      box-shadow: 0 6px 18px rgba(182, 154, 250, 0.35);
+    }
+
+    .day-cell.selected .day-dow {
+      color: rgba(24, 22, 36, 0.72);
+    }
+
+    .day-cell.selected.has-record .day-dot {
+      background: var(--dark-on-accent);
+    }
+
+    .cal-legend {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--text-caption);
+    }
+
+    /* Recent & History List */
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .link-btn {
+      border: none;
+      background: none;
+      color: var(--purple-light);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+    }
+
+    .record-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .record-item:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .record-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .record-type {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .record-meta {
+      font-size: 12px;
+      color: var(--text-caption);
+      margin-top: 2px;
+    }
+
+    .record-time {
+      font-size: 17px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin-right: 4px;
+    }
+
+    .record-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .thumb-placeholder {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 12px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .empty-state i {
+      font-size: 28px;
+      display: block;
+      margin-bottom: 8px;
+      color: rgba(189, 147, 249, 0.55);
+    }
+
+    /* History Filters */
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .input-ctrl {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 11px 12px;
+      outline: none;
+      color-scheme: dark;
+    }
+
+    .input-ctrl:focus {
+      border-color: var(--purple);
+    }
+
+    .history-group-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #d7d5e8;
+      margin: 18px 0 4px;
+    }
+
+    .history-group-title:first-child {
+      margin-top: 12px;
+    }
+
+    /* Settings */
+    .settings-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .settings-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .settings-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .setting-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .setting-label {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .setting-sub {
+      font-size: 12px;
+      color: var(--text-caption);
+      margin-top: 2px;
+    }
+
+    .setting-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .time-input {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 10px;
+      color-scheme: dark;
+      width: 112px;
+    }
+
+    /* Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #36344a;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #f8f8f2;
+      transition: transform 0.18s ease;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--purple);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(18px);
+      background: #181624;
+    }
+
+    .info-box {
+      margin-top: 10px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-caption);
+    }
+
+    .theme-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .badge-active {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid rgba(130, 223, 175, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      z-index: 25;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+      background: var(--bg-nav);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-item {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 13px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-item i {
+      font-size: 19px;
+    }
+
+    .nav-item.active {
+      background: var(--purple-soft);
+      border-color: var(--border-strong);
+      color: var(--purple-light);
+    }
+
+    /* Camera & Photo Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(10, 9, 16, 0.78);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-card);
+      border: 1px solid rgba(189, 147, 249, 0.24);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .modal-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .camera-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f0e16;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      display: grid;
+      place-items: center;
+    }
+
+    .camera-stage video,
+    .camera-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .camera-stage video.mirror {
+      transform: scaleX(-1);
+    }
+
+    .camera-fallback {
+      padding: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #0f0e16;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 80;
+      background: #28253a;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 90vw;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .spin {
+      display: inline-block;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon"><i class="bi bi-clock"></i></div>
+        <div class="brand-name">ca làm<span>.</span></div>
+      </div>
+      <div class="tz-pill">
+        <span class="dot dot-green"></span>
+        <span>Giờ địa phương</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- TAB 1: TỔNG QUAN -->
+      <section id="view-overview" class="view active">
+        <h1 class="page-title">Tổng quan</h1>
+        <p class="page-sub">Theo dõi giờ làm việc của bạn.</p>
+
+        <div class="hero-card">
+          <svg class="hero-art" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+            <circle cx="110" cy="110" r="92" stroke="#C3A9FF" stroke-opacity="0.16" stroke-dasharray="3 5" />
+            <circle cx="110" cy="110" r="70" stroke="#C3A9FF" stroke-opacity="0.22" />
+            <path d="M56 76V56H76M144 56H164V76M164 144V164H144M76 164H56V144" stroke="#C3A9FF" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
+            <path d="M84 118c0-15 11-26 26-26s26 11 26 26c0 12-4 22-10 30" stroke="#B69AFA" stroke-opacity="0.7" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M93 118c0-10 7-17 17-17s17 7 17 17c0 10-3 19-9 26" stroke="#C3A9FF" stroke-opacity="0.85" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M102 118c0-5 3.5-8.5 8-8.5s8 3.5 8 8.5c0 8-3 15-7 21" stroke="#C3A9FF" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M75 116c0-20 15-35 35-35s35 15 35 35c0 11-3 21-8 29" stroke="#B69AFA" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
+            <path d="M110 118c0 6-2 12-5 17" stroke="#C3A9FF" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+
+          <div class="hero-content">
+            <div id="hero-status" class="status-pill">
+              <span class="dot dot-purple"></span>
+              <span>CHƯA CHẤM CÔNG</span>
+            </div>
+
+            <div class="clock-row">
+              <span id="clock-hm" class="clock-hm">--:--</span>
+              <span id="clock-sec" class="clock-sec">:--</span>
+            </div>
+            <div id="clock-date" class="clock-date">Đang tải...</div>
+
+            <button id="btn-open-camera" class="btn-primary" type="button">
+              <i class="bi bi-camera"></i>
+              <span id="btn-cta-text">Chấm công vào ca</span>
+              <i class="bi bi-arrow-right"></i>
+            </button>
+
+            <div class="hero-note">
+              <i class="bi bi-lock"></i>
+              <span>Xác nhận bằng ảnh chụp trực tiếp</span>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-heading">Ca làm hôm nay</h2>
+        <div class="today-grid">
+          <div class="card stat-card">
+            <div class="icon-box icon-in"><i class="bi bi-box-arrow-in-right"></i></div>
+            <div>
+              <div class="stat-label">Vào ca</div>
+              <div id="today-in" class="stat-val">--:--</div>
+            </div>
+          </div>
+          <div class="card stat-card">
+            <div class="icon-box icon-out"><i class="bi bi-box-arrow-right"></i></div>
+            <div>
+              <div class="stat-label">Ra ca</div>
+              <div id="today-out" class="stat-val">--:--</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card cal-card">
+          <div class="cal-header">
+            <div>
+              <h3 class="cal-title">Lịch chấm công</h3>
+              <div id="cal-month-label" class="cal-month">Tháng --, ----</div>
+            </div>
+            <div class="cal-nav">
+              <button id="btn-prev-week" class="icon-btn" type="button" aria-label="Tuần trước"><i class="bi bi-chevron-left"></i></button>
+              <button id="btn-next-week" class="icon-btn" type="button" aria-label="Tuần sau"><i class="bi bi-chevron-right"></i></button>
+            </div>
+          </div>
+
+          <div id="week-grid" class="week-grid"></div>
+
+          <div class="cal-legend">
+            <span class="dot dot-green"></span>
+            <span>Có bản ghi chấm công</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h3 class="cal-title">Hoạt động gần đây</h3>
+            <button id="btn-see-all" class="link-btn" type="button">
+              <span>Xem tất cả</span>
+              <i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+          <div id="recent-list">
+            <div class="empty-state"><i class="bi bi-arrow-repeat spin"></i>Đang tải dữ liệu...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LỊCH SỬ -->
+      <section id="view-history" class="view">
+        <h1 class="page-title">Lịch sử chấm công</h1>
+        <p class="page-sub">Xem giờ vào ca, ra ca và ảnh của từng lần chấm công.</p>
+
+        <div class="card">
+          <div class="filter-row">
+            <input id="filter-date" class="input-ctrl" type="date" aria-label="Lọc theo ngày" />
+            <select id="filter-type" class="input-ctrl" aria-label="Lọc theo loại ca">
+              <option value="all">Tất cả ca</option>
+              <option value="in">Vào ca</option>
+              <option value="out">Ra ca</option>
+            </select>
+          </div>
+          <button id="btn-clear-filter" class="link-btn" type="button">Bỏ bộ lọc</button>
+
+          <div id="history-list">
+            <div class="empty-state"><i class="bi bi-arrow-repeat spin"></i>Đang tải dữ liệu...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CÀI ĐẶT -->
+      <section id="view-settings" class="view">
+        <h1 class="page-title">Cài đặt</h1>
+        <p class="page-sub">Đặt giờ nhắc chấm công và xem giao diện đang dùng.</p>
+
+        <div class="settings-stack">
+          <div class="card">
+            <div class="settings-card-head">
+              <h3 class="settings-card-title">Thông báo nhắc chấm công</h3>
+              <div class="icon-box icon-purple"><i class="bi bi-bell"></i></div>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Nhắc vào ca</div>
+                <div class="setting-sub">Mỗi ngày theo giờ địa phương</div>
+              </div>
+              <div class="setting-controls">
+                <input id="rem-in-time" class="time-input" type="time" value="08:00" />
+                <label class="switch">
+                  <input id="rem-in-toggle" type="checkbox" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Nhắc ra ca</div>
+                <div class="setting-sub">Mỗi ngày theo giờ địa phương</div>
+              </div>
+              <div class="setting-controls">
+                <input id="rem-out-time" class="time-input" type="time" value="17:30" />
+                <label class="switch">
+                  <input id="rem-out-toggle" type="checkbox" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Thông báo hệ thống</div>
+                <div id="notif-status" class="setting-sub">Chưa cấp quyền</div>
+              </div>
+              <button id="btn-req-notif" class="btn-secondary hidden" type="button" style="padding:8px 12px;font-size:12.5px;">Bật quyền</button>
+            </div>
+
+            <div class="info-box">
+              Giữ ứng dụng mở để nhận nhắc giờ. Nếu chưa cấp quyền hệ thống, lời nhắc hiển thị trong ứng dụng.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="settings-card-head">
+              <h3 class="settings-card-title">Giao diện</h3>
+              <div class="icon-box icon-purple"><i class="bi bi-moon-stars"></i></div>
+            </div>
+            <div class="theme-row">
+              <div>
+                <div class="setting-label">Dracula</div>
+                <div class="setting-sub">Giao diện tối</div>
+              </div>
+              <div class="swatches">
+                <span class="swatch" style="background:#1D1C2A"></span>
+                <span class="swatch" style="background:#B69AFA"></span>
+                <span class="swatch" style="background:#F39FC3"></span>
+                <span class="swatch" style="background:#82DFAF"></span>
+                <span class="badge-active">Đang dùng</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="settings-card-head">
+              <h3 class="settings-card-title">Cài trên điện thoại</h3>
+              <div class="icon-box icon-purple"><i class="bi bi-phone"></i></div>
+            </div>
+            <div class="info-box" style="margin-top:0">
+              Trên iPhone, mở bằng Safari, chọn Chia sẻ rồi chọn Thêm vào MH chính. Trên Android, mở bằng Chrome, chọn trình đơn <i class="bi bi-three-dots-vertical"></i> rồi chọn Cài đặt ứng dụng hoặc Thêm vào màn hình chính.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Điều hướng chính">
+      <button class="nav-item active" data-tab="overview" type="button">
+        <i class="bi bi-grid"></i>
+        <span>Tổng quan</span>
+      </button>
+      <button class="nav-item" data-tab="history" type="button">
+        <i class="bi bi-clock-history"></i>
+        <span>Lịch sử</span>
+      </button>
+      <button class="nav-item" data-tab="settings" type="button">
+        <i class="bi bi-gear"></i>
+        <span>Cài đặt</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Camera Modal (Chụp ảnh & Xác nhận ảnh) -->
+  <div id="camera-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="cam-modal-title" class="modal-title">Chấm công vào ca</h2>
+          <p class="modal-sub">Chụp ảnh trực tiếp để xác nhận.</p>
+        </div>
+        <button id="btn-close-cam" class="icon-btn" type="button" aria-label="Đóng">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div class="camera-stage">
+        <video id="cam-video" autoplay playsinline muted class="mirror"></video>
+        <img id="cam-preview" class="hidden" alt="Ảnh xem trước" />
+        <div id="cam-fallback" class="camera-fallback hidden">
+          <p id="cam-error-msg" style="margin:0 0 12px;">Không thể mở camera trực tiếp.</p>
+          <label class="btn-secondary" style="cursor:pointer;">
+            <i class="bi bi-camera"></i>
+            <span>Chụp bằng camera máy</span>
+            <input id="cam-file-input" type="file" accept="image/*" capture="user" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div id="cam-actions-live" class="modal-actions">
+        <button id="btn-switch-cam" class="btn-secondary" type="button">
+          <i class="bi bi-arrow-repeat"></i>
+          <span>Đổi camera</span>
+        </button>
+        <button id="btn-capture" class="btn-primary" type="button">
+          <i class="bi bi-camera"></i>
+          <span>Chụp ảnh</span>
+        </button>
+      </div>
+
+      <div id="cam-actions-preview" class="modal-actions hidden">
+        <button id="btn-retake" class="btn-secondary" type="button">
+          <i class="bi bi-arrow-repeat"></i>
+          <span>Chụp lại</span>
+        </button>
+        <button id="btn-confirm" class="btn-primary" type="button">
+          <i class="bi bi-check-lg"></i>
+          <span>Xác nhận</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="photo-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="photo-modal-title" class="modal-title">Ảnh chấm công</h2>
+          <p id="photo-modal-sub" class="modal-sub"></p>
+        </div>
+        <button id="btn-close-photo" class="icon-btn" type="button" aria-label="Đóng">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <img id="photo-modal-img" class="lightbox-img" alt="Ảnh chấm công" />
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <canvas id="capture-canvas" class="hidden"></canvas>
+
+  <script>
+    (function () {
+      const DAYS_FULL = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+      const DAYS_SHORT = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+      const SETTINGS_KEY = 'calam_settings_v1';
+      const FIRED_KEY = 'calam_fired_v1';
+
+      const state = {
+        records: [],
+        weekOffset: 0,
+        selectedDate: toIsoDate(new Date()),
+        nextAction: 'in',
+        facingMode: 'user',
+        stream: null,
+        capturedDataUrl: null,
+        submitting: false,
+        settings: loadSettings()
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function toIsoDate(d) {
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+
+      function formatVnFullDate(iso) {
+        const parts = iso.split('-').map(Number);
+        if (parts.length !== 3) return iso;
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        return DAYS_FULL[d.getDay()] + ', ' + d.getDate() + ' tháng ' + (d.getMonth() + 1) + ', ' + d.getFullYear();
+      }
+
+      function formatDmy(iso) {
+        const parts = iso.split('-');
+        return parts.length === 3 ? parts[2] + '/' + parts[1] + '/' + parts[0] : iso;
+      }
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function safePhotoUrl(url) {
+        const u = String(url || '').trim();
+        return (/^https:\/\//i.test(u) || /^data:image\//i.test(u)) ? u : '';
+      }
+
+      let toastTimer = null;
+      function showToast(msg, isError) {
+        const el = $('toast');
+        el.innerHTML = (isError ? '<i class="bi bi-exclamation-circle" style="color:#ff5555"></i>' : '<i class="bi bi-check-circle" style="color:#82DFAF"></i>') +
+          '<span>' + escapeHtml(msg) + '</span>';
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+      }
+
+      /* Clock */
+      function updateClock() {
+        const now = new Date();
+        $('clock-hm').textContent = pad(now.getHours()) + ':' + pad(now.getMinutes());
+        $('clock-sec').textContent = ':' + pad(now.getSeconds());
+        $('clock-date').textContent = formatVnFullDate(toIsoDate(now));
+      }
+
+      /* Tabs */
+      function switchTab(tab) {
+        document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + tab));
+        document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      /* Render Overview */
+      function renderAll() {
+        renderOverview();
+        renderWeekCalendar();
+        renderHistory();
+      }
+
+      function renderOverview() {
+        const today = toIsoDate(new Date());
+        const todayRecs = state.records.filter((r) => r.date === today);
+        const ins = todayRecs.filter((r) => r.type === 'in');
+        const outs = todayRecs.filter((r) => r.type === 'out');
+
+        $('today-in').textContent = ins.length ? ins[ins.length - 1].time : '--:--';
+        $('today-out').textContent = outs.length ? outs[0].time : '--:--';
+
+        const latest = todayRecs[0] || null;
+        const statusEl = $('hero-status');
+        statusEl.classList.remove('in-shift', 'done-shift');
+
+        if (!latest) {
+          state.nextAction = 'in';
+          statusEl.innerHTML = '<span class="dot dot-purple"></span><span>CHƯA CHẤM CÔNG</span>';
+          $('btn-cta-text').textContent = 'Chấm công vào ca';
+        } else if (latest.type === 'in') {
+          state.nextAction = 'out';
+          statusEl.classList.add('in-shift');
+          statusEl.innerHTML = '<span class="dot dot-green"></span><span>ĐANG TRONG CA</span>';
+          $('btn-cta-text').textContent = 'Chấm công ra ca';
+        } else {
+          state.nextAction = 'in';
+          statusEl.classList.add('done-shift');
+          statusEl.innerHTML = '<span class="dot dot-pink"></span><span>ĐÃ RA CA HÔM NAY</span>';
+          $('btn-cta-text').textContent = 'Chấm công vào ca';
+        }
+
+        const recent = state.records.slice(0, 5);
+        const recentEl = $('recent-list');
+        if (!recent.length) {
+          recentEl.innerHTML = '<div class="empty-state"><i class="bi bi-calendar2-x"></i>Chưa có bản ghi chấm công nào.</div>';
+          return;
+        }
+        recentEl.innerHTML = recent.map(renderRecordItem).join('');
+        bindThumbClicks(recentEl);
+      }
+
+      function renderRecordItem(r) {
+        const isIn = r.type === 'in';
+        const label = isIn ? 'Vào ca' : 'Ra ca';
+        const icon = isIn ? 'bi-box-arrow-in-right' : 'bi-box-arrow-right';
+        const iconCls = isIn ? 'icon-in' : 'icon-out';
+        const url = safePhotoUrl(r.photoUrl);
+        const thumb = url
+          ? '<img class="record-thumb" src="' + escapeHtml(url) + '" data-photo="' + escapeHtml(url) + '" data-label="' + label + ' · ' + escapeHtml(r.time) + '" data-date="' + escapeHtml(formatDmy(r.date)) + '" alt="' + label + '" loading="lazy" />'
+          : '<div class="thumb-placeholder"><i class="bi bi-image"></i></div>';
+
+        return (
+          '<div class="record-item">' +
+            '<div class="icon-box ' + iconCls + '"><i class="bi ' + icon + '"></i></div>' +
+            '<div class="record-info">' +
+              '<div class="record-type">' + label + '</div>' +
+              '<div class="record-meta">' + escapeHtml(formatDmy(r.date)) + '</div>' +
+            '</div>' +
+            '<div class="record-time">' + escapeHtml(r.time) + '</div>' +
+            thumb +
+          '</div>'
+        );
+      }
+
+      function bindThumbClicks(container) {
+        container.querySelectorAll('.record-thumb').forEach((img) => {
+          img.addEventListener('click', () => {
+            $('photo-modal-title').textContent = img.dataset.label || 'Ảnh chấm công';
+            $('photo-modal-sub').textContent = img.dataset.date || '';
+            $('photo-modal-img').src = img.dataset.photo;
+            $('photo-modal').classList.add('open');
+          });
+        });
+      }
+
+      /* Week Calendar */
+      function renderWeekCalendar() {
+        const now = new Date();
+        const day = now.getDay();
+        const diffToMon = (day === 0 ? -6 : 1 - day) + state.weekOffset * 7;
+        const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMon);
+
+        const recordDates = new Set(state.records.map((r) => r.date));
+        const midWeek = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 3);
+        $('cal-month-label').textContent = 'Tháng ' + (midWeek.getMonth() + 1) + ', ' + midWeek.getFullYear();
+
+        const cells = [];
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+          const iso = toIsoDate(d);
+          const hasRec = recordDates.has(iso);
+          const isSel = iso === state.selectedDate;
+          cells.push(
+            '<button type="button" class="day-cell' + (isSel ? ' selected' : '') + (hasRec ? ' has-record' : '') + '" data-iso="' + iso + '">' +
+              '<span class="day-dow">' + DAYS_SHORT[i] + '</span>' +
+              '<span class="day-num">' + d.getDate() + '</span>' +
+              '<span class="day-dot"></span>' +
+            '</button>'
+          );
+        }
+
+        const grid = $('week-grid');
+        grid.innerHTML = cells.join('');
+        grid.querySelectorAll('.day-cell').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const iso = btn.dataset.iso;
+            state.selectedDate = iso;
+            renderWeekCalendar();
+            if (recordDates.has(iso)) {
+              $('filter-date').value = iso;
+              $('filter-type').value = 'all';
+              renderHistory();
+              switchTab('history');
+            }
+          });
+        });
+      }
+
+      /* History */
+      function renderHistory() {
+        const dateFilter = $('filter-date').value;
+        const typeFilter = $('filter-type').value;
+
+        const filtered = state.records.filter((r) => {
+          if (dateFilter && r.date !== dateFilter) return false;
+          if (typeFilter !== 'all' && r.type !== typeFilter) return false;
+          return true;
+        });
+
+        const listEl = $('history-list');
+        if (!filtered.length) {
+          listEl.innerHTML = '<div class="empty-state"><i class="bi bi-search"></i>Không tìm thấy bản ghi phù hợp.</div>';
+          return;
+        }
+
+        const groups = new Map();
+        filtered.forEach((r) => {
+          if (!groups.has(r.date)) groups.set(r.date, []);
+          groups.get(r.date).push(r);
+        });
+
+        let html = '';
+        groups.forEach((items, iso) => {
+          html += '<div class="history-group-title">' + escapeHtml(formatVnFullDate(iso)) + '</div>';
+          html += items.map(renderRecordItem).join('');
+        });
+
+        listEl.innerHTML = html;
+        bindThumbClicks(listEl);
+      }
+
+      /* Camera Modal */
+      async function openCameraModal() {
+        const label = state.nextAction === 'out' ? 'Chấm công ra ca' : 'Chấm công vào ca';
+        $('cam-modal-title').textContent = label;
+        state.capturedDataUrl = null;
+        showCameraLiveUI();
+        $('camera-modal').classList.add('open');
+        await startCameraStream();
+      }
+
+      function showCameraLiveUI() {
+        $('cam-video').classList.remove('hidden');
+        $('cam-preview').classList.add('hidden');
+        $('cam-fallback').classList.add('hidden');
+        $('cam-actions-live').classList.remove('hidden');
+        $('cam-actions-preview').classList.add('hidden');
+      }
+
+      function showCameraPreviewUI(dataUrl) {
+        state.capturedDataUrl = dataUrl;
+        $('cam-preview').src = dataUrl;
+        $('cam-video').classList.add('hidden');
+        $('cam-fallback').classList.add('hidden');
+        $('cam-preview').classList.remove('hidden');
+        $('cam-actions-live').classList.add('hidden');
+        $('cam-actions-preview').classList.remove('hidden');
+      }
+
+      function stopCameraStream() {
+        if (state.stream) {
+          state.stream.getTracks().forEach((t) => t.stop());
+          state.stream = null;
+        }
+        $('cam-video').srcObject = null;
+      }
+
+      async function startCameraStream() {
+        stopCameraStream();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showCameraFallback('Trình duyệt không hỗ trợ mở camera trực tiếp.');
+          return;
+        }
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: state.facingMode }, width: { ideal: 1280 }, height: { ideal: 960 } },
+            audio: false
+          });
+          state.stream = stream;
+          const video = $('cam-video');
+          video.classList.toggle('mirror', state.facingMode === 'user');
+          video.srcObject = stream;
+          await video.play();
+          showCameraLiveUI();
+        } catch (err) {
+          showCameraFallback('Chưa có quyền camera hoặc đang mở trong WebView bị chặn.');
+        }
+      }
+
+      function showCameraFallback(msg) {
+        $('cam-video').classList.add('hidden');
+        $('cam-preview').classList.add('hidden');
+        $('cam-error-msg').textContent = msg;
+        $('cam-fallback').classList.remove('hidden');
+      }
+
+      function captureFromVideo() {
+        const video = $('cam-video');
+        if (!video.videoWidth) {
+          showToast('Camera chưa sẵn sàng, thử lại nhé.', true);
+          return;
+        }
+        const maxW = 800;
+        const scale = Math.min(1, maxW / video.videoWidth);
+        const w = Math.round(video.videoWidth * scale);
+        const h = Math.round(video.videoHeight * scale);
+
+        const canvas = $('capture-canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        if (state.facingMode === 'user') {
+          ctx.translate(w, 0);
+          ctx.scale(-1, 1);
+        }
+        ctx.drawImage(video, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+        stopCameraStream();
+        showCameraPreviewUI(dataUrl);
+      }
+
+      function handleFallbackFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 800;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = $('capture-canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            showCameraPreviewUI(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function closeCameraModal() {
+        stopCameraStream();
+        $('camera-modal').classList.remove('open');
+      }
+
+      /* Server Bridge */
+      const API_URL = 'https://script.google.com/macros/s/AKfycbzc0layBiAD7v6wTqbRbZj4pBF_Nw3SyBFn3xW-JPEOlxS8tqLqvaGlq6NtxQBIuis/exec';
+
+      function hasGas() {
+        return typeof google !== 'undefined' && google.script && google.script.run;
+      }
+
+      async function loadRecords() {
+        if (hasGas()) {
+          google.script.run
+            .withSuccessHandler((res) => {
+              state.records = (res && res.records) ? res.records : [];
+              renderAll();
+            })
+            .withFailureHandler((err) => {
+              showToast('Lỗi tải dữ liệu: ' + (err.message || err), true);
+              renderAll();
+            })
+            .getAttendanceData();
+          return;
+        }
+
+        try {
+          const resp = await fetch(API_URL + '?action=list', { method: 'GET', redirect: 'follow' });
+          const res = await resp.json();
+          if (!res || res.ok === false) throw new Error((res && res.error) || 'Không đọc được dữ liệu.');
+          state.records = res.records || [];
+        } catch (err) {
+          showToast('Lỗi tải dữ liệu: ' + (err.message || err), true);
+        }
+        renderAll();
+      }
+
+      async function submitCapturedPhoto() {
+        if (state.submitting || !state.capturedDataUrl) return;
+        state.submitting = true;
+
+        const btn = $('btn-confirm');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="bi bi-arrow-repeat spin"></i><span>Đang lưu...</span>';
+
+        const now = new Date();
+        const payload = {
+          type: state.nextAction,
+          date: toIsoDate(now),
+          time: pad(now.getHours()) + ':' + pad(now.getMinutes()),
+          photoBase64: state.capturedDataUrl
+        };
+
+        const done = () => {
+          state.submitting = false;
+          btn.disabled = false;
+          btn.innerHTML = '<i class="bi bi-check-lg"></i><span>Xác nhận</span>';
+        };
+
+        const onSuccess = (res) => {
+          done();
+          if (res && res.record) {
+            state.records.unshift(res.record);
+          }
+          closeCameraModal();
+          renderAll();
+          showToast(payload.type === 'in' ? 'Đã chấm công vào ca!' : 'Đã chấm công ra ca!');
+        };
+
+        if (hasGas()) {
+          google.script.run
+            .withSuccessHandler(onSuccess)
+            .withFailureHandler((err) => {
+              done();
+              showToast('Lưu thất bại: ' + (err.message || err), true);
+            })
+            .submitAttendance(payload);
+          return;
+        }
+
+        try {
+          // text/plain avoids CORS preflight OPTIONS which Apps Script does not handle
+          const resp = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+            redirect: 'follow'
+          });
+          const res = await resp.json();
+          if (!res || res.ok === false) throw new Error((res && res.error) || 'Lưu thất bại.');
+          onSuccess(res);
+        } catch (err) {
+          done();
+          showToast('Lưu thất bại: ' + (err.message || err), true);
+        }
+      }
+
+      /* Settings & Reminders */
+      function loadSettings() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+          return {
+            inEnabled: Boolean(saved.inEnabled),
+            inTime: saved.inTime || '08:00',
+            outEnabled: saved.outEnabled !== undefined ? Boolean(saved.outEnabled) : true,
+            outTime: saved.outTime || '17:30'
+          };
+        } catch (_) {
+          return { inEnabled: false, inTime: '08:00', outEnabled: true, outTime: '17:30' };
+        }
+      }
+
+      function saveSettings() {
+        try {
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+        } catch (_) {}
+      }
+
+      function syncSettingsUI() {
+        $('rem-in-toggle').checked = state.settings.inEnabled;
+        $('rem-in-time').value = state.settings.inTime;
+        $('rem-out-toggle').checked = state.settings.outEnabled;
+        $('rem-out-time').value = state.settings.outTime;
+
+        const statusEl = $('notif-status');
+        const reqBtn = $('btn-req-notif');
+        if (!('Notification' in window)) {
+          statusEl.textContent = 'Trình duyệt không hỗ trợ';
+          reqBtn.classList.add('hidden');
+        } else if (Notification.permission === 'granted') {
+          statusEl.textContent = 'Đã cho phép';
+          reqBtn.classList.add('hidden');
+        } else if (Notification.permission === 'denied') {
+          statusEl.textContent = 'Đã chặn trong trình duyệt';
+          reqBtn.classList.add('hidden');
+        } else {
+          statusEl.textContent = 'Chưa cấp quyền';
+          reqBtn.classList.remove('hidden');
+        }
+      }
+
+      function checkReminders() {
+        const now = new Date();
+        const today = toIsoDate(now);
+        const hm = pad(now.getHours()) + ':' + pad(now.getMinutes());
+        let fired = {};
+        try { fired = JSON.parse(localStorage.getItem(FIRED_KEY) || '{}'); } catch (_) {}
+
+        const trigger = (key, title, body) => {
+          if (fired[key] === today) return;
+          fired[key] = today;
+          try { localStorage.setItem(FIRED_KEY, JSON.stringify(fired)); } catch (_) {}
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification(title, { body: body });
+          } else {
+            showToast(title + ' — ' + body);
+          }
+        };
+
+        if (state.settings.inEnabled && state.settings.inTime === hm) {
+          trigger('in', 'Nhắc vào ca', 'Đến giờ chấm công vào ca (' + hm + ').');
+        }
+        if (state.settings.outEnabled && state.settings.outTime === hm) {
+          trigger('out', 'Nhắc ra ca', 'Đến giờ chấm công ra ca (' + hm + ').');
+        }
+      }
+
+      /* Wire Events */
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      $('btn-see-all').addEventListener('click', () => switchTab('history'));
+      $('btn-prev-week').addEventListener('click', () => { state.weekOffset--; renderWeekCalendar(); });
+      $('btn-next-week').addEventListener('click', () => { state.weekOffset++; renderWeekCalendar(); });
+
+      $('filter-date').addEventListener('change', renderHistory);
+      $('filter-type').addEventListener('change', renderHistory);
+      $('btn-clear-filter').addEventListener('click', () => {
+        $('filter-date').value = '';
+        $('filter-type').value = 'all';
+        renderHistory();
+      });
+
+      $('btn-open-camera').addEventListener('click', openCameraModal);
+      $('btn-close-cam').addEventListener('click', closeCameraModal);
+      $('btn-switch-cam').addEventListener('click', () => {
+        state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+        startCameraStream();
+      });
+      $('btn-capture').addEventListener('click', captureFromVideo);
+      $('btn-retake').addEventListener('click', () => {
+        state.capturedDataUrl = null;
+        startCameraStream();
+      });
+      $('btn-confirm').addEventListener('click', submitCapturedPhoto);
+      $('cam-file-input').addEventListener('change', (e) => handleFallbackFile(e.target.files[0]));
+
+      $('btn-close-photo').addEventListener('click', () => $('photo-modal').classList.remove('open'));
+      $('photo-modal').addEventListener('click', (e) => {
+        if (e.target === $('photo-modal')) $('photo-modal').classList.remove('open');
+      });
+
+      ['rem-in-toggle', 'rem-in-time', 'rem-out-toggle', 'rem-out-time'].forEach((id) => {
+        $(id).addEventListener('change', () => {
+          state.settings.inEnabled = $('rem-in-toggle').checked;
+          state.settings.inTime = $('rem-in-time').value || '08:00';
+          state.settings.outEnabled = $('rem-out-toggle').checked;
+          state.settings.outTime = $('rem-out-time').value || '17:30';
+          saveSettings();
+          showToast('Đã lưu cài đặt nhắc giờ.');
+        });
+      });
+
+      $('btn-req-notif').addEventListener('click', async () => {
+        if (!('Notification' in window)) return;
+        await Notification.requestPermission();
+        syncSettingsUI();
+      });
+
+      /* Init */
+      updateClock();
+      setInterval(updateClock, 1000);
+      syncSettingsUI();
+      setInterval(checkReminders, 20000);
+      loadRecords();
+    })();
+  </script>
+</body>
+</html>

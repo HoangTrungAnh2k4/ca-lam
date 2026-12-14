@@ -1,0 +1,9 @@
+{
+  "name": "Ca Làm — Chấm công",
+  "short_name": "Ca Làm",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#14131E",
+  "theme_color": "#14131E",
+  "lang": "vi"
+}
