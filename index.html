@@ -67,78 +67,10 @@
       box-shadow: 0 0 60px rgba(0, 0, 0, 0.55);
     }
 
-    /* Top Header */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: calc(14px + env(safe-area-inset-top)) 18px 14px;
-      background: rgba(24, 23, 36, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--purple);
-      color: var(--dark-on-accent);
-      display: grid;
-      place-items: center;
-      font-size: 19px;
-      box-shadow: 0 4px 16px rgba(182, 154, 250, 0.35);
-    }
-
-    .brand-name {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .brand-name span {
-      color: var(--purple-light);
-    }
-
-    .tz-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 500;
-      color: #d6d5e6;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-
-    .dot-green { background: var(--green); box-shadow: 0 0 8px rgba(130, 223, 175, 0.6); }
-    .dot-purple { background: var(--purple-light); box-shadow: 0 0 8px rgba(195, 169, 255, 0.6); }
-    .dot-pink { background: var(--pink); box-shadow: 0 0 8px rgba(243, 159, 195, 0.6); }
-
     /* Main Content */
     .main {
       flex: 1;
-      padding: 20px 16px calc(92px + env(safe-area-inset-bottom));
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));
     }
 
     .view {
@@ -155,18 +87,17 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .page-title {
-      margin: 0;
-      font-size: 27px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
     }
 
-    .page-sub {
-      margin: 5px 0 18px;
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
+    .dot-green { background: var(--green); box-shadow: 0 0 8px rgba(130, 223, 175, 0.6); }
+    .dot-purple { background: var(--purple-light); box-shadow: 0 0 8px rgba(195, 169, 255, 0.6); }
+    .dot-pink { background: var(--pink); box-shadow: 0 0 8px rgba(243, 159, 195, 0.6); }
 
     /* Hero Card */
     .hero-card {
@@ -297,15 +228,6 @@
 
     .btn-secondary:active {
       transform: scale(0.98);
-    }
-
-    .hero-note {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 13px;
-      font-size: 12px;
-      color: var(--text-caption);
     }
 
     /* Section */
@@ -950,24 +872,9 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Bar -->
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-icon"><i class="bi bi-clock"></i></div>
-        <div class="brand-name">ca làm<span>.</span></div>
-      </div>
-      <div class="tz-pill">
-        <span class="dot dot-green"></span>
-        <span>Giờ địa phương</span>
-      </div>
-    </header>
-
     <main class="main">
       <!-- TAB 1: TỔNG QUAN -->
       <section id="view-overview" class="view active">
-        <h1 class="page-title">Tổng quan</h1>
-        <p class="page-sub">Theo dõi giờ làm việc của bạn.</p>
-
         <div class="hero-card">
           <svg class="hero-art" viewBox="0 0 220 220" fill="none" aria-hidden="true">
             <circle cx="110" cy="110" r="92" stroke="#C3A9FF" stroke-opacity="0.16" stroke-dasharray="3 5" />
@@ -997,11 +904,6 @@
               <span id="btn-cta-text">Chấm công vào ca</span>
               <i class="bi bi-arrow-right"></i>
             </button>
-
-            <div class="hero-note">
-              <i class="bi bi-lock"></i>
-              <span>Xác nhận bằng ảnh chụp trực tiếp</span>
-            </div>
           </div>
         </div>
 
@@ -1059,9 +961,6 @@
 
       <!-- TAB 2: LỊCH SỬ -->
       <section id="view-history" class="view">
-        <h1 class="page-title">Lịch sử chấm công</h1>
-        <p class="page-sub">Xem giờ vào ca, ra ca và ảnh của từng lần chấm công.</p>
-
         <div class="card">
           <div class="filter-row">
             <input id="filter-date" class="input-ctrl" type="date" aria-label="Lọc theo ngày" />
@@ -1081,9 +980,6 @@
 
       <!-- TAB 3: CÀI ĐẶT -->
       <section id="view-settings" class="view">
-        <h1 class="page-title">Cài đặt</h1>
-        <p class="page-sub">Đặt giờ nhắc chấm công và xem giao diện đang dùng.</p>
-
         <div class="settings-stack">
           <div class="card">
             <div class="settings-card-head">
