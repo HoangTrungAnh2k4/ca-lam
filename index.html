@@ -352,6 +352,7 @@
       grid-template-columns: repeat(7, 1fr);
       gap: 4px;
       text-align: center;
+      min-height: 66px;
     }
 
     .day-cell {
@@ -1721,6 +1722,7 @@
       }
       updateClock();
       setInterval(updateClock, 1000);
+      renderWeekCalendar();
       syncSettingsUI();
       setInterval(checkReminders, 20000);
       loadRecords();
