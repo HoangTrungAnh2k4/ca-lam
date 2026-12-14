@@ -1,9 +1,27 @@
 {
+  "id": "./",
   "name": "Ca Làm — Chấm công",
   "short_name": "Ca Làm",
+  "description": "Ứng dụng chấm công trên điện thoại",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#14131E",
   "theme_color": "#14131E",
-  "lang": "vi"
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
