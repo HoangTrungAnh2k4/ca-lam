@@ -105,6 +105,9 @@
       overflow: hidden;
       border-radius: var(--radius-lg);
       padding: 20px 18px 22px;
+      min-height: 52dvh;
+      display: flex;
+      flex-direction: column;
       background: linear-gradient(145deg, #32254F 0%, #241E38 52%, #211B32 100%);
       border: 1px solid var(--border);
       margin-bottom: 22px;
@@ -113,7 +116,7 @@
     .hero-art {
       position: absolute;
       right: -18px;
-      top: 50%;
+      top: 40%;
       transform: translateY(-50%);
       width: 220px;
       height: 220px;
@@ -124,6 +127,18 @@
     .hero-content {
       position: relative;
       z-index: 2;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .hero-meta {
+      margin: auto 0;
+    }
+
+    .hero-cta {
+      width: 100%;
+      padding: 15px 18px;
     }
 
     .status-pill {
@@ -888,18 +903,20 @@
           </svg>
 
           <div class="hero-content">
-            <div id="hero-status" class="status-pill">
-              <span class="dot dot-purple"></span>
-              <span>CHƯA CHẤM CÔNG</span>
+            <div class="hero-meta">
+              <div id="hero-status" class="status-pill">
+                <span class="dot dot-purple"></span>
+                <span>CHƯA CHẤM CÔNG</span>
+              </div>
+
+              <div class="clock-row">
+                <span id="clock-hm" class="clock-hm">--:--</span>
+                <span id="clock-sec" class="clock-sec">:--</span>
+              </div>
+              <div id="clock-date" class="clock-date">Đang tải...</div>
             </div>
 
-            <div class="clock-row">
-              <span id="clock-hm" class="clock-hm">--:--</span>
-              <span id="clock-sec" class="clock-sec">:--</span>
-            </div>
-            <div id="clock-date" class="clock-date">Đang tải...</div>
-
-            <button id="btn-open-camera" class="btn-primary" type="button">
+            <button id="btn-open-camera" class="btn-primary hero-cta" type="button">
               <span id="btn-cta-text">Chấm công vào ca</span>
             </button>
           </div>
