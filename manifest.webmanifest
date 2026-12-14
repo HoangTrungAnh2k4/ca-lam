@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "Ca Làm · Chấm công",
+  "short_name": "Ca Làm",
+  "lang": "vi",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#14131e",
+  "theme_color": "#14131e",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "scope": "./",
+  "description": "Chấm công vào ca và ra ca bằng ảnh chụp trực tiếp."
+}
