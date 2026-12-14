@@ -10,17 +10,11 @@ function jsonOut_(obj) {
 }
 
 function doGet(e) {
-  if (e && e.parameter && e.parameter.action === 'list') {
-    try {
-      return jsonOut_(getAttendanceData());
-    } catch (err) {
-      return jsonOut_({ ok: false, error: err.message || String(err) });
-    }
+  try {
+    return jsonOut_(getAttendanceData());
+  } catch (err) {
+    return jsonOut_({ ok: false, error: err.message || String(err) });
   }
-  return HtmlService.createHtmlOutputFromFile('Index')
-    .setTitle('Ca Làm — Chấm công')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
 function doPost(e) {
