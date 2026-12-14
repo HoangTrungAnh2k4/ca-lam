@@ -105,18 +105,15 @@
       overflow: hidden;
       border-radius: var(--radius-lg);
       padding: 20px 18px 22px;
-      min-height: 52dvh;
-      display: flex;
-      flex-direction: column;
       background: linear-gradient(145deg, #32254F 0%, #241E38 52%, #211B32 100%);
       border: 1px solid var(--border);
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .hero-art {
       position: absolute;
       right: -18px;
-      top: 40%;
+      top: 50%;
       transform: translateY(-50%);
       width: 220px;
       height: 220px;
@@ -127,13 +124,6 @@
     .hero-content {
       position: relative;
       z-index: 2;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .hero-meta {
-      margin: auto 0;
     }
 
     .hero-cta {
@@ -890,38 +880,6 @@
     <main class="main">
       <!-- TAB 1: TỔNG QUAN -->
       <section id="view-overview" class="view active">
-        <div class="hero-card">
-          <svg class="hero-art" viewBox="0 0 220 220" fill="none" aria-hidden="true">
-            <circle cx="110" cy="110" r="92" stroke="#C3A9FF" stroke-opacity="0.16" stroke-dasharray="3 5" />
-            <circle cx="110" cy="110" r="70" stroke="#C3A9FF" stroke-opacity="0.22" />
-            <path d="M56 76V56H76M144 56H164V76M164 144V164H144M76 164H56V144" stroke="#C3A9FF" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
-            <path d="M84 118c0-15 11-26 26-26s26 11 26 26c0 12-4 22-10 30" stroke="#B69AFA" stroke-opacity="0.7" stroke-width="2.2" stroke-linecap="round" />
-            <path d="M93 118c0-10 7-17 17-17s17 7 17 17c0 10-3 19-9 26" stroke="#C3A9FF" stroke-opacity="0.85" stroke-width="2.2" stroke-linecap="round" />
-            <path d="M102 118c0-5 3.5-8.5 8-8.5s8 3.5 8 8.5c0 8-3 15-7 21" stroke="#C3A9FF" stroke-width="2.2" stroke-linecap="round" />
-            <path d="M75 116c0-20 15-35 35-35s35 15 35 35c0 11-3 21-8 29" stroke="#B69AFA" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
-            <path d="M110 118c0 6-2 12-5 17" stroke="#C3A9FF" stroke-width="2.2" stroke-linecap="round" />
-          </svg>
-
-          <div class="hero-content">
-            <div class="hero-meta">
-              <div id="hero-status" class="status-pill">
-                <span class="dot dot-purple"></span>
-                <span>CHƯA CHẤM CÔNG</span>
-              </div>
-
-              <div class="clock-row">
-                <span id="clock-hm" class="clock-hm">--:--</span>
-                <span id="clock-sec" class="clock-sec">:--</span>
-              </div>
-              <div id="clock-date" class="clock-date">Đang tải...</div>
-            </div>
-
-            <button id="btn-open-camera" class="btn-primary hero-cta" type="button">
-              <span id="btn-cta-text">Chấm công vào ca</span>
-            </button>
-          </div>
-        </div>
-
         <h2 class="section-heading">Ca làm hôm nay</h2>
         <div class="today-grid">
           <div class="card stat-card">
@@ -957,6 +915,36 @@
           <div class="cal-legend">
             <span class="dot dot-green"></span>
             <span>Có bản ghi chấm công</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <svg class="hero-art" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+            <circle cx="110" cy="110" r="92" stroke="#C3A9FF" stroke-opacity="0.16" stroke-dasharray="3 5" />
+            <circle cx="110" cy="110" r="70" stroke="#C3A9FF" stroke-opacity="0.22" />
+            <path d="M56 76V56H76M144 56H164V76M164 144V164H144M76 164H56V144" stroke="#C3A9FF" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
+            <path d="M84 118c0-15 11-26 26-26s26 11 26 26c0 12-4 22-10 30" stroke="#B69AFA" stroke-opacity="0.7" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M93 118c0-10 7-17 17-17s17 7 17 17c0 10-3 19-9 26" stroke="#C3A9FF" stroke-opacity="0.85" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M102 118c0-5 3.5-8.5 8-8.5s8 3.5 8 8.5c0 8-3 15-7 21" stroke="#C3A9FF" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M75 116c0-20 15-35 35-35s35 15 35 35c0 11-3 21-8 29" stroke="#B69AFA" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
+            <path d="M110 118c0 6-2 12-5 17" stroke="#C3A9FF" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+
+          <div class="hero-content">
+            <div id="hero-status" class="status-pill">
+              <span class="dot dot-purple"></span>
+              <span>CHƯA CHẤM CÔNG</span>
+            </div>
+
+            <div class="clock-row">
+              <span id="clock-hm" class="clock-hm">--:--</span>
+              <span id="clock-sec" class="clock-sec">:--</span>
+            </div>
+            <div id="clock-date" class="clock-date">Đang tải...</div>
+
+            <button id="btn-open-camera" class="btn-primary hero-cta" type="button">
+              <span id="btn-cta-text">Chấm công vào ca</span>
+            </button>
           </div>
         </div>
 
