@@ -244,7 +244,7 @@
 
     .today-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 12px;
       margin-bottom: 18px;
     }
@@ -446,6 +446,14 @@
       border-bottom: 1px solid var(--border);
     }
 
+    .record-item.has-photo {
+      cursor: pointer;
+    }
+
+    .record-item.has-photo:active {
+      opacity: 0.78;
+    }
+
     .record-item:last-child {
       border-bottom: none;
       padding-bottom: 2px;
@@ -515,7 +523,7 @@
     /* History Filters */
     .filter-row {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: 1fr;
       gap: 10px;
       margin-bottom: 10px;
     }
@@ -789,15 +797,25 @@
       color: var(--text-muted);
     }
 
+    #camera-modal {
+      padding: 10px;
+    }
+
+    #camera-modal .modal-card {
+      max-width: 420px;
+      padding: 16px;
+    }
+
     .camera-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 3 / 4;
+      max-height: 68dvh;
       border-radius: 14px;
       overflow: hidden;
       background: #0f0e16;
       border: 1px solid var(--border);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: grid;
       place-items: center;
     }
@@ -814,6 +832,26 @@
       transform: scaleX(-1);
     }
 
+    .focus-ring {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      margin: -32px 0 0 -32px;
+      border: 2px solid var(--purple-light);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px rgba(20, 19, 30, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(1.25);
+      transition: opacity 0.16s ease, transform 0.18s ease;
+      z-index: 4;
+    }
+
+    .focus-ring.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
     .camera-fallback {
       padding: 20px;
       text-align: center;
@@ -827,12 +865,47 @@
       gap: 10px;
     }
 
-    .lightbox-img {
+    #photo-modal {
+      padding: 10px;
+    }
+
+    #photo-modal .modal-card {
+      max-width: 420px;
+      padding: 16px;
+    }
+
+    .lightbox-stage {
+      position: relative;
       width: 100%;
-      max-height: 70vh;
-      object-fit: contain;
+      height: 70dvh;
       border-radius: 14px;
+      overflow: hidden;
       background: #0f0e16;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transform-origin: center center;
+      will-change: transform;
+      user-select: none;
+      -webkit-user-drag: none;
+      cursor: zoom-in;
+    }
+
+    .lightbox-img.zoomed {
+      cursor: grab;
+    }
+
+    .lightbox-img.dragging {
+      cursor: grabbing;
     }
 
     /* Toast */
@@ -883,13 +956,6 @@
       <section id="view-overview" class="view active">
         <h2 class="section-heading">Ca làm hôm nay</h2>
         <div class="today-grid">
-          <div class="card stat-card">
-            <div class="icon-box icon-in"><i class="bi bi-box-arrow-in-right"></i></div>
-            <div>
-              <div class="stat-label">Vào ca</div>
-              <div id="today-in" class="stat-val">--:--</div>
-            </div>
-          </div>
           <div class="card stat-card">
             <div class="icon-box icon-out"><i class="bi bi-box-arrow-right"></i></div>
             <div>
@@ -944,7 +1010,7 @@
             <div id="clock-date" class="clock-date">Đang tải...</div>
 
             <button id="btn-open-camera" class="btn-primary hero-cta" type="button">
-              <span id="btn-cta-text">Chấm công vào ca</span>
+              <span id="btn-cta-text">Chấm công ra ca</span>
             </button>
           </div>
         </div>
@@ -968,11 +1034,6 @@
         <div class="card">
           <div class="filter-row">
             <input id="filter-date" class="input-ctrl" type="date" aria-label="Lọc theo ngày" />
-            <select id="filter-type" class="input-ctrl" aria-label="Lọc theo loại ca">
-              <option value="all">Tất cả ca</option>
-              <option value="in">Vào ca</option>
-              <option value="out">Ra ca</option>
-            </select>
           </div>
           <button id="btn-clear-filter" class="link-btn" type="button">Bỏ bộ lọc</button>
 
@@ -989,20 +1050,6 @@
             <div class="settings-card-head">
               <h3 class="settings-card-title">Thông báo nhắc chấm công</h3>
               <div class="icon-box icon-purple"><i class="bi bi-bell"></i></div>
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <div class="setting-label">Nhắc vào ca</div>
-                <div class="setting-sub">Mỗi ngày theo giờ địa phương</div>
-              </div>
-              <div class="setting-controls">
-                <input id="rem-in-time" class="time-input" type="time" value="08:00" />
-                <label class="switch">
-                  <input id="rem-in-toggle" type="checkbox" />
-                  <span class="slider"></span>
-                </label>
-              </div>
             </div>
 
             <div class="setting-row">
@@ -1087,7 +1134,7 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <h2 id="cam-modal-title" class="modal-title">Chấm công vào ca</h2>
+          <h2 id="cam-modal-title" class="modal-title">Chấm công ra ca</h2>
           <p class="modal-sub">Chụp ảnh trực tiếp để xác nhận.</p>
         </div>
         <button id="btn-close-cam" class="icon-btn" type="button" aria-label="Đóng">
@@ -1097,6 +1144,7 @@
 
       <div class="camera-stage">
         <video id="cam-video" autoplay playsinline muted></video>
+        <div id="focus-ring" class="focus-ring" aria-hidden="true"></div>
         <img id="cam-preview" class="hidden" alt="Ảnh xem trước" />
         <div id="cam-fallback" class="camera-fallback hidden">
           <p id="cam-error-msg" style="margin:0 0 12px;">Không thể mở camera trực tiếp.</p>
@@ -1109,11 +1157,11 @@
       </div>
 
       <div id="cam-actions-live" class="modal-actions">
-        <button id="btn-switch-cam" class="btn-secondary" type="button">
-          <span>Đổi camera</span>
-        </button>
         <button id="btn-capture" class="btn-primary" type="button">
           <span>Chụp ảnh</span>
+        </button>
+        <button id="btn-switch-cam" class="btn-secondary" type="button">
+          <span>Đổi camera</span>
         </button>
       </div>
 
@@ -1140,7 +1188,9 @@
           <i class="bi bi-x-lg"></i>
         </button>
       </div>
-      <img id="photo-modal-img" class="lightbox-img" alt="Ảnh chấm công" />
+      <div id="lightbox-stage" class="lightbox-stage">
+        <img id="photo-modal-img" class="lightbox-img" alt="Ảnh chấm công" referrerpolicy="no-referrer" draggable="false" />
+      </div>
     </div>
   </div>
 
@@ -1160,7 +1210,6 @@
         records: [],
         weekOffset: 0,
         selectedDate: toIsoDate(new Date()),
-        nextAction: 'in',
         facingMode: 'environment',
         stream: null,
         capturedDataUrl: null,
@@ -1203,6 +1252,17 @@
         return (/^https:\/\//i.test(u) || /^data:image\//i.test(u)) ? u : '';
       }
 
+      function resolvePhotoUrl(r, width) {
+        const directId = String((r && r.fileId) || '').trim();
+        const rawUrl = String((r && r.photoUrl) || '').trim();
+        const matchId = !directId && rawUrl ? (rawUrl.match(/drive\.google\.com\/.*[?&]id=([^&]+)/i) || [])[1] : '';
+        const fileId = directId || matchId;
+        if (fileId) {
+          return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(fileId) + '=w' + (width || 800);
+        }
+        return safePhotoUrl(rawUrl);
+      }
+
       let toastTimer = null;
       function showToast(msg, isError) {
         const el = $('toast');
@@ -1237,32 +1297,20 @@
 
       function renderOverview() {
         const today = toIsoDate(new Date());
-        const todayRecs = state.records.filter((r) => r.date === today);
-        const ins = todayRecs.filter((r) => r.type === 'in');
-        const outs = todayRecs.filter((r) => r.type === 'out');
+        const outs = state.records.filter((r) => r.date === today && r.type === 'out');
 
-        $('today-in').textContent = ins.length ? ins[ins.length - 1].time : '--:--';
         $('today-out').textContent = outs.length ? outs[0].time : '--:--';
 
-        const latest = todayRecs[0] || null;
         const statusEl = $('hero-status');
         statusEl.classList.remove('in-shift', 'done-shift');
 
-        if (!latest) {
-          state.nextAction = 'in';
-          statusEl.innerHTML = '<span class="dot dot-purple"></span><span>CHƯA CHẤM CÔNG</span>';
-          $('btn-cta-text').textContent = 'Chấm công vào ca';
-        } else if (latest.type === 'in') {
-          state.nextAction = 'out';
-          statusEl.classList.add('in-shift');
-          statusEl.innerHTML = '<span class="dot dot-green"></span><span>ĐANG TRONG CA</span>';
-          $('btn-cta-text').textContent = 'Chấm công ra ca';
-        } else {
-          state.nextAction = 'in';
+        if (outs.length) {
           statusEl.classList.add('done-shift');
           statusEl.innerHTML = '<span class="dot dot-pink"></span><span>ĐÃ RA CA HÔM NAY</span>';
-          $('btn-cta-text').textContent = 'Chấm công vào ca';
+        } else {
+          statusEl.innerHTML = '<span class="dot dot-purple"></span><span>CHƯA CHẤM CÔNG</span>';
         }
+        $('btn-cta-text').textContent = 'Chấm công ra ca';
 
         const recent = state.records.slice(0, 5);
         const recentEl = $('recent-list');
@@ -1279,13 +1327,18 @@
         const label = isIn ? 'Vào ca' : 'Ra ca';
         const icon = isIn ? 'bi-box-arrow-in-right' : 'bi-box-arrow-right';
         const iconCls = isIn ? 'icon-in' : 'icon-out';
-        const url = safePhotoUrl(r.photoUrl);
-        const thumb = url
-          ? '<img class="record-thumb" src="' + escapeHtml(url) + '" data-photo="' + escapeHtml(url) + '" data-label="' + label + ' · ' + escapeHtml(r.time) + '" data-date="' + escapeHtml(formatDmy(r.date)) + '" alt="' + label + '" loading="lazy" />'
+        const thumbUrl = resolvePhotoUrl(r, 200);
+        const fullUrl = resolvePhotoUrl(r, 1600);
+        const thumb = thumbUrl
+          ? '<img class="record-thumb" src="' + escapeHtml(thumbUrl) + '" alt="' + label + '" loading="lazy" referrerpolicy="no-referrer" />'
           : '<div class="thumb-placeholder"><i class="bi bi-image"></i></div>';
 
+        const photoAttrs = fullUrl
+          ? ' data-photo="' + escapeHtml(fullUrl) + '" data-label="' + label + ' · ' + escapeHtml(r.time) + '" data-date="' + escapeHtml(formatDmy(r.date)) + '"'
+          : '';
+
         return (
-          '<div class="record-item">' +
+          '<div class="record-item' + (fullUrl ? ' has-photo' : '') + '"' + photoAttrs + '>' +
             '<div class="icon-box ' + iconCls + '"><i class="bi ' + icon + '"></i></div>' +
             '<div class="record-info">' +
               '<div class="record-type">' + label + '</div>' +
@@ -1297,12 +1350,53 @@
         );
       }
 
+      const zoomState = { scale: 1, tx: 0, ty: 0 };
+      const activePointers = new Map();
+      let pinchStartDist = 0;
+      let pinchStartScale = 1;
+      let dragLast = null;
+      let lastTap = { time: 0, x: 0, y: 0 };
+
+      function applyZoom() {
+        const stage = $('lightbox-stage');
+        const img = $('photo-modal-img');
+        zoomState.scale = Math.max(1, Math.min(5, zoomState.scale));
+        if (zoomState.scale <= 1.001) {
+          zoomState.scale = 1;
+          zoomState.tx = 0;
+          zoomState.ty = 0;
+        } else {
+          const maxX = (stage.clientWidth * (zoomState.scale - 1)) / 2;
+          const maxY = (stage.clientHeight * (zoomState.scale - 1)) / 2;
+          zoomState.tx = Math.max(-maxX, Math.min(maxX, zoomState.tx));
+          zoomState.ty = Math.max(-maxY, Math.min(maxY, zoomState.ty));
+        }
+        img.style.transform = 'translate(' + zoomState.tx + 'px, ' + zoomState.ty + 'px) scale(' + zoomState.scale + ')';
+        img.classList.toggle('zoomed', zoomState.scale > 1);
+      }
+
+      function resetZoom() {
+        zoomState.scale = 1;
+        zoomState.tx = 0;
+        zoomState.ty = 0;
+        activePointers.clear();
+        dragLast = null;
+        $('photo-modal-img').classList.remove('dragging');
+        applyZoom();
+      }
+
+      function closePhotoModal() {
+        $('photo-modal').classList.remove('open');
+        resetZoom();
+      }
+
       function bindThumbClicks(container) {
-        container.querySelectorAll('.record-thumb').forEach((img) => {
-          img.addEventListener('click', () => {
-            $('photo-modal-title').textContent = img.dataset.label || 'Ảnh chấm công';
-            $('photo-modal-sub').textContent = img.dataset.date || '';
-            $('photo-modal-img').src = img.dataset.photo;
+        container.querySelectorAll('.record-item.has-photo').forEach((row) => {
+          row.addEventListener('click', () => {
+            $('photo-modal-title').textContent = row.dataset.label || 'Ảnh chấm công';
+            $('photo-modal-sub').textContent = row.dataset.date || '';
+            $('photo-modal-img').src = row.dataset.photo;
+            resetZoom();
             $('photo-modal').classList.add('open');
           });
         });
@@ -1343,7 +1437,6 @@
             renderWeekCalendar();
             if (recordDates.has(iso)) {
               $('filter-date').value = iso;
-              $('filter-type').value = 'all';
               renderHistory();
               switchTab('history');
             }
@@ -1354,11 +1447,9 @@
       /* History */
       function renderHistory() {
         const dateFilter = $('filter-date').value;
-        const typeFilter = $('filter-type').value;
 
         const filtered = state.records.filter((r) => {
           if (dateFilter && r.date !== dateFilter) return false;
-          if (typeFilter !== 'all' && r.type !== typeFilter) return false;
           return true;
         });
 
@@ -1386,8 +1477,7 @@
 
       /* Camera Modal */
       async function openCameraModal() {
-        const label = state.nextAction === 'out' ? 'Chấm công ra ca' : 'Chấm công vào ca';
-        $('cam-modal-title').textContent = label;
+        $('cam-modal-title').textContent = 'Chấm công ra ca';
         state.capturedDataUrl = null;
         showCameraLiveUI();
         $('camera-modal').classList.add('open');
@@ -1412,12 +1502,86 @@
         $('cam-actions-preview').classList.remove('hidden');
       }
 
+      let focusRingTimer = null;
+      let focusResetTimer = null;
+
       function stopCameraStream() {
+        clearTimeout(focusRingTimer);
+        clearTimeout(focusResetTimer);
+        $('focus-ring').classList.remove('show');
         if (state.stream) {
           state.stream.getTracks().forEach((t) => t.stop());
           state.stream = null;
         }
         $('cam-video').srcObject = null;
+      }
+
+      function enableAutoFocus(stream) {
+        const track = stream && stream.getVideoTracks ? stream.getVideoTracks()[0] : null;
+        if (!track || typeof track.getCapabilities !== 'function' || typeof track.applyConstraints !== 'function') {
+          return;
+        }
+        try {
+          const caps = track.getCapabilities();
+          const modes = Array.isArray(caps && caps.focusMode) ? caps.focusMode : [];
+          const mode = modes.includes('continuous') ? 'continuous' : (modes.includes('single-shot') ? 'single-shot' : null);
+          if (mode) {
+            track.applyConstraints({ advanced: [{ focusMode: mode }] }).catch(() => {});
+          }
+        } catch (_) {}
+      }
+
+      function tapToFocus(e) {
+        const stream = state.stream;
+        if (!stream) return;
+        const video = $('cam-video');
+        const rect = video.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const px = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+        const py = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+        const ring = $('focus-ring');
+        ring.style.left = px + 'px';
+        ring.style.top = py + 'px';
+        ring.classList.remove('show');
+        void ring.offsetWidth;
+        ring.classList.add('show');
+        clearTimeout(focusRingTimer);
+        focusRingTimer = setTimeout(() => ring.classList.remove('show'), 700);
+
+        const track = stream.getVideoTracks ? stream.getVideoTracks()[0] : null;
+        if (!track || typeof track.getCapabilities !== 'function' || typeof track.applyConstraints !== 'function') {
+          return;
+        }
+        try {
+          const caps = track.getCapabilities() || {};
+          const modes = Array.isArray(caps.focusMode) ? caps.focusMode : [];
+          let normX = px / rect.width;
+          const normY = py / rect.height;
+          if (state.facingMode === 'user') normX = 1 - normX;
+
+          const constraint = {};
+          if ('pointsOfInterest' in caps) {
+            constraint.pointsOfInterest = [{ x: normX, y: normY }];
+          }
+          if (modes.includes('single-shot')) {
+            constraint.focusMode = 'single-shot';
+          } else if (modes.includes('continuous')) {
+            constraint.focusMode = 'continuous';
+          }
+          if (!Object.keys(constraint).length) return;
+
+          track.applyConstraints({ advanced: [constraint] }).catch(() => {});
+
+          if (constraint.focusMode === 'single-shot' && modes.includes('continuous')) {
+            clearTimeout(focusResetTimer);
+            focusResetTimer = setTimeout(() => {
+              if (state.stream === stream) {
+                track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
+              }
+            }, 1200);
+          }
+        } catch (_) {}
       }
 
       async function startCameraStream() {
@@ -1433,6 +1597,7 @@
             audio: false
           });
           state.stream = stream;
+          enableAutoFocus(stream);
           const video = $('cam-video');
           video.classList.toggle('mirror', state.facingMode === 'user');
           video.srcObject = stream;
@@ -1543,7 +1708,7 @@
 
         const now = new Date();
         const payload = {
-          type: state.nextAction,
+          type: 'out',
           date: toIsoDate(now),
           time: pad(now.getHours()) + ':' + pad(now.getMinutes()),
           photoBase64: state.capturedDataUrl
@@ -1562,7 +1727,7 @@
           }
           closeCameraModal();
           renderAll();
-          showToast(payload.type === 'in' ? 'Đã chấm công vào ca!' : 'Đã chấm công ra ca!');
+          showToast('Đã chấm công ra ca!');
         };
 
         if (hasGas()) {
@@ -1598,13 +1763,11 @@
         try {
           const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
           return {
-            inEnabled: Boolean(saved.inEnabled),
-            inTime: saved.inTime || '08:00',
             outEnabled: saved.outEnabled !== undefined ? Boolean(saved.outEnabled) : true,
             outTime: saved.outTime || '17:30'
           };
         } catch (_) {
-          return { inEnabled: false, inTime: '08:00', outEnabled: true, outTime: '17:30' };
+          return { outEnabled: true, outTime: '17:30' };
         }
       }
 
@@ -1615,8 +1778,6 @@
       }
 
       function syncSettingsUI() {
-        $('rem-in-toggle').checked = state.settings.inEnabled;
-        $('rem-in-time').value = state.settings.inTime;
         $('rem-out-toggle').checked = state.settings.outEnabled;
         $('rem-out-time').value = state.settings.outTime;
 
@@ -1655,9 +1816,6 @@
           }
         };
 
-        if (state.settings.inEnabled && state.settings.inTime === hm) {
-          trigger('in', 'Nhắc vào ca', 'Đến giờ chấm công vào ca (' + hm + ').');
-        }
         if (state.settings.outEnabled && state.settings.outTime === hm) {
           trigger('out', 'Nhắc ra ca', 'Đến giờ chấm công ra ca (' + hm + ').');
         }
@@ -1673,10 +1831,8 @@
       $('btn-next-week').addEventListener('click', () => { state.weekOffset++; renderWeekCalendar(); });
 
       $('filter-date').addEventListener('change', renderHistory);
-      $('filter-type').addEventListener('change', renderHistory);
       $('btn-clear-filter').addEventListener('click', () => {
         $('filter-date').value = '';
-        $('filter-type').value = 'all';
         renderHistory();
       });
 
@@ -1687,6 +1843,7 @@
         startCameraStream();
       });
       $('btn-capture').addEventListener('click', captureFromVideo);
+      $('cam-video').addEventListener('click', tapToFocus);
       $('btn-retake').addEventListener('click', () => {
         state.capturedDataUrl = null;
         startCameraStream();
@@ -1694,15 +1851,72 @@
       $('btn-confirm').addEventListener('click', submitCapturedPhoto);
       $('cam-file-input').addEventListener('change', (e) => handleFallbackFile(e.target.files[0]));
 
-      $('btn-close-photo').addEventListener('click', () => $('photo-modal').classList.remove('open'));
+      $('btn-close-photo').addEventListener('click', closePhotoModal);
       $('photo-modal').addEventListener('click', (e) => {
-        if (e.target === $('photo-modal')) $('photo-modal').classList.remove('open');
+        if (e.target === $('photo-modal')) closePhotoModal();
       });
 
-      ['rem-in-toggle', 'rem-in-time', 'rem-out-toggle', 'rem-out-time'].forEach((id) => {
+      const lightboxStage = $('lightbox-stage');
+      lightboxStage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoomState.scale += e.deltaY < 0 ? 0.25 : -0.25;
+        applyZoom();
+      }, { passive: false });
+
+      lightboxStage.addEventListener('pointerdown', (e) => {
+        lightboxStage.setPointerCapture(e.pointerId);
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size === 1) {
+          const now = Date.now();
+          if (now - lastTap.time < 280 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {
+            lastTap.time = 0;
+            if (zoomState.scale > 1) resetZoom();
+            else { zoomState.scale = 2.5; applyZoom(); }
+            return;
+          }
+          lastTap = { time: now, x: e.clientX, y: e.clientY };
+          dragLast = { x: e.clientX, y: e.clientY };
+          if (zoomState.scale > 1) $('photo-modal-img').classList.add('dragging');
+        } else if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+          pinchStartScale = zoomState.scale;
+          dragLast = null;
+        }
+      });
+
+      lightboxStage.addEventListener('pointermove', (e) => {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size === 2 && pinchStartDist > 0) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          zoomState.scale = pinchStartScale * (dist / pinchStartDist);
+          applyZoom();
+        } else if (activePointers.size === 1 && zoomState.scale > 1 && dragLast) {
+          zoomState.tx += e.clientX - dragLast.x;
+          zoomState.ty += e.clientY - dragLast.y;
+          dragLast = { x: e.clientX, y: e.clientY };
+          applyZoom();
+        }
+      });
+
+      const endPointer = (e) => {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) pinchStartDist = 0;
+        if (activePointers.size === 1) {
+          const p = Array.from(activePointers.values())[0];
+          dragLast = { x: p.x, y: p.y };
+        } else {
+          dragLast = null;
+          $('photo-modal-img').classList.remove('dragging');
+        }
+      };
+      lightboxStage.addEventListener('pointerup', endPointer);
+      lightboxStage.addEventListener('pointercancel', endPointer);
+
+      ['rem-out-toggle', 'rem-out-time'].forEach((id) => {
         $(id).addEventListener('change', () => {
-          state.settings.inEnabled = $('rem-in-toggle').checked;
-          state.settings.inTime = $('rem-in-time').value || '08:00';
           state.settings.outEnabled = $('rem-out-toggle').checked;
           state.settings.outTime = $('rem-out-time').value || '17:30';
           saveSettings();
